@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import FormattedAnswer from "./FormattedAnswer";
-import { CloseIcon, SparklesIcon } from "./Icons";
+import { CloseIcon, ChatBotIcon } from "./Icons";
 
 const SUGGESTED_QUESTIONS = [
   "Tell me about Aman.",
@@ -96,7 +96,7 @@ function FloatingChatWidget({ apiBaseUrl, resume }) {
         <div className="flex items-center justify-between border-b border-zinc-800 bg-[#0d0d12] px-4 py-3.5">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 ring-1 ring-blue-500/30">
-              <SparklesIcon className="h-4 w-4" />
+              <ChatBotIcon className="h-4 w-4" />
             </span>
             <div>
               <h3 className="text-sm font-semibold text-white">Ask Aman AI</h3>
@@ -220,7 +220,7 @@ function FloatingChatWidget({ apiBaseUrl, resume }) {
           {isOpen ? (
             <CloseIcon className="h-5 w-5" />
           ) : (
-            <SparklesIcon className="h-6 w-6" />
+            <ChatBotIcon className="h-6 w-6" />
           )}
         </button>
       </div>
