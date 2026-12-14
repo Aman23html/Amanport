@@ -1,7 +1,22 @@
-// Renders inline **bold** segments cleanly without showing raw "**"
-function renderBoldText(text) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+function renderInline(text) {
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`)/g;
+  const parts = text.split(tokenRegex);
+
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={idx}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-blue-400 underline hover:text-blue-300"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={idx} className="font-semibold text-white">
@@ -9,11 +24,20 @@ function renderBoldText(text) {
         </strong>
       );
     }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-[11px] text-blue-300"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
     return part;
   });
 }
 
-// Formats AI chat responses into clean headings, bullet lists, and paragraphs
 function FormattedAnswer({ text }) {
   const lines = (text || "")
     .split(/\r?\n/)
@@ -28,9 +52,9 @@ function FormattedAnswer({ text }) {
       elements.push(
         <ul key={`list-${keyPrefix}`} className="space-y-1.5 pl-1">
           {listItems.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2 text-sm text-blue-100">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-xl bg-blue-400" />
-              <span>{renderBoldText(item)}</span>
+            <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+              <span>{renderInline(item)}</span>
             </li>
           ))}
         </ul>
@@ -48,15 +72,15 @@ function FormattedAnswer({ text }) {
     } else if (headingMatch) {
       flushList(index);
       elements.push(
-        <h4 key={`h-${index}`} className="pt-1 text-sm font-semibold text-blue-300">
-          {renderBoldText(headingMatch[1])}
+        <h4 key={`h-${index}`} className="pt-1 text-xs font-semibold text-blue-300 sm:text-sm">
+          {renderInline(headingMatch[1])}
         </h4>
       );
     } else {
       flushList(index);
       elements.push(
-        <p key={`p-${index}`} className="text-sm leading-relaxed text-blue-100">
-          {renderBoldText(line)}
+        <p key={`p-${index}`} className="text-xs leading-relaxed text-zinc-200 sm:text-sm">
+          {renderInline(line)}
         </p>
       );
     }
