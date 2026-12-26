@@ -60,7 +60,7 @@ export const FEATURED_PROJECTS = [
       "Excel export",
     ],
     github: "https://github.com/Aman23html",
-    live: null,
+    live: "https://finoraex.netlify.app/",
   },
   {
     id: "hireme-ai",
